@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flipkart Reviews Sentiment Analysis using Python</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>🛒 Flipkart Reviews Sentiment Analysis using Python</h1>
+    <p class="subtitle">
+      End-to-end NLP dashboard powered by a Flask REST backend.
+      API:
+      <input id="apiBase" type="text" value="http://127.0.0.1:5000" spellcheck="false" />
+      <span id="apiStatus" class="dot dot-grey" title="click to ping"></span>
+    </p>
+  </header>
+
+  <section class="kpis" id="kpis">
+    <div class="kpi"><h3>Total Reviews</h3><p id="kpi-total">—</p></div>
+    <div class="kpi"><h3>Avg Rating</h3><p id="kpi-avg">—</p></div>
+    <div class="kpi green"><h3>Positive</h3><p id="kpi-pos">—</p></div>
+    <div class="kpi amber"><h3>Neutral</h3><p id="kpi-neu">—</p></div>
+    <div class="kpi red"><h3>Negative</h3><p id="kpi-neg">—</p></div>
+  </section>
+
+  <section class="filters">
+    <div class="filter">
+      <label>Star rating</label>
+      <div id="ratingChips" class="chips">
+        <label><input type="checkbox" value="1" checked> 1★</label>
+        <label><input type="checkbox" value="2" checked> 2★</label>
+        <label><input type="checkbox" value="3" checked> 3★</label>
+        <label><input type="checkbox" value="4" checked> 4★</label>
+        <label><input type="checkbox" value="5" checked> 5★</label>
+      </div>
+    </div>
+
+    <div class="filter">
+      <label>Sentiment</label>
+      <div class="chips">
+        <label><input type="checkbox" value="Positive" checked> Positive</label>
+        <label><input type="checkbox" value="Neutral"  checked> Neutral</label>
+        <label><input type="checkbox" value="Negative" checked> Negative</label>
+      </div>
+    </div>
+
+    <div class="filter">
+      <label for="kw">Keyword</label>
+      <input id="kw" type="text" placeholder="e.g. battery, delivery, broken…" />
+    </div>
+
+    <div class="filter">
+      <label>&nbsp;</label>
+      <button id="btnApply" class="primary">Apply filters</button>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="card">
+      <h2>📊 Rating Distribution</h2>
+      <canvas id="chartRatings" height="200"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>🥯 Sentiment Share</h2>
+      <canvas id="chartSentiment" height="200"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>🔤 Top Keywords — Positive vs Negative</h2>
+      <canvas id="chartKeywords" height="220"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>📸 Generated Charts (from visualize.py)</h2>
+      <div class="thumbs">
+        <img id="png1" alt="rating distribution" />
+        <img id="png2" alt="sentiment pie" />
+      </div>
+      <div class="thumbs">
+        <img id="png3" alt="review length + wordcloud" />
+        <img id="png4" alt="top keywords" />
+      </div>
+    </div>
+  </section>
+
+  <section class="two-col">
+    <div class="card">
+      <h2>🧪 Live Sentiment Predictor</h2>
+      <p class="hint">Paste any customer review (English) and hit “Predict”.</p>
+      <textarea id="predictText" rows="4"
+        placeholder="This phone is amazing and the battery is excellent!"></textarea>
+      <div class="row">
+        <button id="btnPredict" class="primary">Predict</button>
+        <span id="predictResult" class="result-badge">—</span>
+      </div>
+      <p id="predictMeta" class="meta"></p>
+    </div>
+
+    <div class="card">
+      <h2>👀 Voice of Customer</h2>
+      <div class="voc">
+        <div>
+          <h3 class="green">Positive reviews</h3>
+          <ul id="vocPos"></ul>
+        </div>
+        <div>
+          <h3 class="red">Negative reviews</h3>
+          <ul id="vocNeg"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📋 Filtered Reviews (<span id="revCount">0</span>)</h2>
+    <table id="revTable">
+      <thead>
+        <tr><th>Rating</th><th>Sentiment</th><th>Length (words)</th><th>Review</th></tr>
+      </thead>
+      <tbody id="revBody"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <small>Built with Flask + Pandas + Chart.js ◆ Project: <b>Flipkart Reviews Sentiment Analysis using Python</b></small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

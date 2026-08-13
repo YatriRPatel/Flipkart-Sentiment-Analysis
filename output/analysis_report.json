@@ -1,0 +1,218 @@
+{
+  "total_reviews": 52906,
+  "avg_rating": 4.012,
+  "median_rating": 5.0,
+  "positive_pct": 74.32,
+  "negative_pct": 15.92,
+  "neutral_pct": 9.77,
+  "avg_review_words": 14.4,
+  "longest_review_chars": 500,
+  "rating_distribution": {
+    "1": 6217,
+    "2": 2203,
+    "3": 5167,
+    "4": 10477,
+    "5": 28842
+  },
+  "sentiment_distribution": {
+    "Positive": 39319,
+    "Negative": 8420,
+    "Neutral": 5167
+  },
+  "top_words_positive": [
+    {
+      "word": "camera",
+      "count": 8563
+    },
+    {
+      "word": "battery",
+      "count": 6147
+    },
+    {
+      "word": "best",
+      "count": 5939
+    },
+    {
+      "word": "mobile",
+      "count": 4407
+    },
+    {
+      "word": "performance",
+      "count": 4297
+    },
+    {
+      "word": "price",
+      "count": 4152
+    },
+    {
+      "word": "awesome",
+      "count": 3884
+    },
+    {
+      "word": "display",
+      "count": 3319
+    },
+    {
+      "word": "quality",
+      "count": 3305
+    },
+    {
+      "word": "great",
+      "count": 2819
+    },
+    {
+      "word": "money",
+      "count": 2319
+    },
+    {
+      "word": "excellent",
+      "count": 2091
+    },
+    {
+      "word": "amazing",
+      "count": 2058
+    },
+    {
+      "word": "overall",
+      "count": 2015
+    },
+    {
+      "word": "value",
+      "count": 1909
+    }
+  ],
+  "top_words_negative": [
+    {
+      "word": "camera",
+      "count": 1700
+    },
+    {
+      "word": "battery",
+      "count": 1652
+    },
+    {
+      "word": "mobile",
+      "count": 1327
+    },
+    {
+      "word": "worst",
+      "count": 1211
+    },
+    {
+      "word": "quality",
+      "count": 1210
+    },
+    {
+      "word": "poor",
+      "count": 918
+    },
+    {
+      "word": "issue",
+      "count": 803
+    },
+    {
+      "word": "problem",
+      "count": 705
+    },
+    {
+      "word": "working",
+      "count": 703
+    },
+    {
+      "word": "money",
+      "count": 687
+    },
+    {
+      "word": "performance",
+      "count": 647
+    },
+    {
+      "word": "heating",
+      "count": 642
+    },
+    {
+      "word": "charging",
+      "count": 633
+    },
+    {
+      "word": "display",
+      "count": 584
+    },
+    {
+      "word": "waste",
+      "count": 535
+    }
+  ],
+  "top_words_neutral": [
+    {
+      "word": "camera",
+      "count": 1542
+    },
+    {
+      "word": "battery",
+      "count": 1246
+    },
+    {
+      "word": "quality",
+      "count": 606
+    },
+    {
+      "word": "mobile",
+      "count": 544
+    },
+    {
+      "word": "performance",
+      "count": 517
+    },
+    {
+      "word": "display",
+      "count": 508
+    },
+    {
+      "word": "charging",
+      "count": 441
+    },
+    {
+      "word": "price",
+      "count": 438
+    },
+    {
+      "word": "issue",
+      "count": 381
+    },
+    {
+      "word": "heating",
+      "count": 352
+    },
+    {
+      "word": "average",
+      "count": 349
+    },
+    {
+      "word": "only",
+      "count": 324
+    },
+    {
+      "word": "better",
+      "count": 299
+    },
+    {
+      "word": "charger",
+      "count": 281
+    },
+    {
+      "word": "poor",
+      "count": 280
+    }
+  ],
+  "sample_positive": [
+    "Worth the money...",
+    "Very happy to have this phon",
+    "Overall experience is good"
+  ],
+  "sample_negative": [
+    "Since after buying it has broken twice",
+    "not woking",
+    "Stopped working after a month !!"
+  ]
+}
