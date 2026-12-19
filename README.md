@@ -3,6 +3,8 @@
 End-to-end, two-tier (backend + frontend) sentiment analysis project on
 real Flipkart customer reviews (80,881 raw → 52,906 cleaned; avg ★ 4.012).
 
+Live Demo: https://flipkart-sentiment-analysis-os0i.onrender.com/
+
 ## Architecture
 
 ```
