@@ -1,15 +1,3 @@
-"""
-backend/app.py
---------------
-Flask REST API that serves the "Flipkart Reviews Sentiment Analysis
-using Python" project. Run with:
-
-    python backend/app.py
-
-Then open frontend/index.html (via VS Code Live Server, or directly)
-and it will talk to this API on http://127.0.0.1:5000.
-"""
-
 import json
 import re
 import sys
@@ -32,6 +20,7 @@ BASE_DIR  = Path(__file__).resolve().parents[1]
 CLEAN_CSV = BASE_DIR / "output" / "clean_reviews.csv"
 REPORT    = BASE_DIR / "output" / "analysis_report.json"
 CHART_DIR = BASE_DIR / "output" / "charts"
+FRONTEND_DIR = BASE_DIR / "frontend"
 
 app = Flask(__name__)
 CORS(app)  # allow the frontend (any origin) to call us
@@ -183,6 +172,15 @@ def live_predict():
 @app.get("/charts/<path:filename>")
 def charts(filename: str):
     return send_from_directory(CHART_DIR, filename)
+
+@app.get("/")
+def serve_index():
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+@app.get("/<path:filename>")
+def serve_frontend(filename: str):
+    return send_from_directory(FRONTEND_DIR, filename)
 
 
 if __name__ == "__main__":
