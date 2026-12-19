@@ -1,16 +1,18 @@
-/* =========================================================
-   frontend/app.js
-   Project: Flipkart Reviews Sentiment Analysis using Python
-   Talks to the Flask backend at http://127.0.0.1:5000
-   ========================================================= */
-
-// ---------- DOM helpers ----------
 const $ = (id) => document.getElementById(id);
 const apiInput = $("apiBase");
 
-// Build the base URL once and trim a trailing "/api" if the user typed it
+
+const savedApi = localStorage.getItem("api");
+if (savedApi && !savedApi.includes("127.0.0.1")) {
+  apiInput.value = savedApi;
+} else {
+  apiInput.value = window.location.origin;
+}
+
+
 function baseUrl() {
   let v = apiInput.value.trim().replace(/\/+$/, "");
+  if (!v) v = window.location.origin;
   if (!v.endsWith("/api")) v += "/api";
   return v;
 }
@@ -28,7 +30,6 @@ async function ping() {
 }
 $("apiStatus").addEventListener("click", ping);
 apiInput.addEventListener("change", () => { localStorage.setItem("api", apiInput.value); ping(); });
-if (localStorage.getItem("api")) apiInput.value = localStorage.getItem("api");
 
 // ---------- Charts ----------
 let chartRatings, chartSentiment, chartKeywords;
